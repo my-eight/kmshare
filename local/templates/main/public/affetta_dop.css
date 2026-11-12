@@ -1,0 +1,219 @@
+.about-descr__txx_line{
+    margin-top: 25px;
+    width: 100%;
+}
+.service_desc_fon_descript{
+    margin-top: 55px;
+}
+.reviews .reviews__tx p{
+    margin-bottom: 15px;
+}
+.stock-video-nad{
+    margin-top: 50px;
+    line-height: 160%;
+}
+.clients-map__mp > div {
+    height: 100%;
+}
+.map_point_title{
+    font-weight: bold;
+    font-size: 16px;
+    font-family: "Geometria", sans-serif;
+    margin-bottom: 7px;
+}
+.map_point_desc{
+    font-family: "Geometria", sans-serif;
+}
+.map_point_desc p{
+    margin-bottom: 7px;
+}
+.about-product__list-icon{
+    -ms-flex-item-align: baseline;
+    align-self: baseline;
+}
+.stock-serv__cell-img {
+    max-width: 130px;
+    max-height: 130px;
+}
+.stock-serv__cell-inner{
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+    -ms-flex-direction: column;
+    flex-direction: column;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+}
+.stock-foto-mod1{
+    margin-top: 50px;
+}
+.portfolio_top{
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+}
+.portfolio_top_description{
+
+}
+.portfolio_top_logos{
+    margin-left: 20px;
+    margin-bottom: 20px;
+    min-width: 500px;
+    display: -ms-grid;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, [col-start] minmax(63px, 1fr));
+    gap: 15px;
+}
+.portfolio_top_logos_item {
+    display: -webkit-box;
+    display: -ms-flexbox;
+    display: flex;
+    -webkit-box-align: center;
+    -ms-flex-align: center;
+    align-items: center;
+    -ms-flex-line-pack: center;
+    align-content: center;
+}
+@media (max-width: 1000px) {
+    .portfolio_top{
+        display: block;
+    }
+    .portfolio_top_logos{
+        margin-left: 0;
+        margin-top: 20px;
+        margin-bottom: 20px;
+        width: 100%;
+        display: -ms-grid;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, [col-start] minmax(63px, 1fr));
+        gap: 15px;
+    }
+}
+
+.delivery__employees-cell-inner {
+    overflow: hidden;
+    text-align: center;
+}
+.delivery__employees-cell-img {
+    display: inline-block;
+    border-radius: 50%;
+    overflow: hidden;
+    height: 150px;
+    width: 150px;
+}
+.delivery__employees-cell-img img {
+    max-width: 150px;
+}
+.contacts-people__slider-position {
+    height: auto;
+}
+
+.card-product__pr-list .accordion__content{
+    display: block !important;
+    height: auto !important;
+    padding-bottom: 95px;
+}
+
+.card-product__pr-list .accordion__content.not-active{
+    padding: 0;
+    display: none !important;
+    height: 0 !important;
+}
+
+.card-product__descr-dis-img-mod1{
+    width: 100%;
+    height: auto;
+    max-width: 670px;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+@media (max-width: 992px) {
+    .card-product__descr-dis .about-descr__txx {
+        padding-right: 0px;
+    }
+}
+
+.catalog__item_list_all_products_box {
+    text-align: right;
+}
+
+.catalog__item_list_all_products_box .button {
+    background: #EB5160;
+}
+
+.catalog__item_list_all_products_url{
+    width: auto;
+    height: 40px;
+    font-size: 14px;
+    line-height: 25px;
+    color: #ffffff;
+    border-radius: 4px;
+    padding-right: 20px;
+    padding-left: 20px;
+    background: #111270;
+}
+.catalog__item_list_all_products_url:hover {
+    background: #111270;
+}
+
+.banner__slider-item-type_image .banner__slider-bg{
+    width: 100%;
+}
+
+/* tags */
+.tg_tw .ab__btn{
+    margin-top: 0;
+    /*display: none;*/
+}
+.tg_tw .ab__btn .op,
+.tg_tw .ab__btn .cl{
+    width: max-content;
+    padding: 7px 0 7px 16px;
+    line-height: normal;
+}
+.tg__list{
+    display: block;
+    overflow: hidden;
+}
+.tg__list.not-active{
+    margin-bottom: 8px;
+}
+.ab__btn.not-active .op{
+    display: block;
+}
+.ab__btn.not-active .cl{
+    display: none;
+}
+
+.ab__btn.active .op{
+    display: none;
+}
+.ab__btn.active .cl{
+    display: block;
+}
+
+
+@media screen and (max-width: 991px) {
+    .tg__list{
+        display: flex;
+        overflow: auto;
+    }
+    .tg_tw .ab__btn{
+        display: none !important;
+    }
+}
+
+/* tags */
+.view{
+    display: flex;
+}
+.view__item {
+    display: flex;
+}
+.catalog-page__left{
+    z-index: 9999999999;
+}
