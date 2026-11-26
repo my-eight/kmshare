@@ -7,12 +7,20 @@
         if (!page || page.dataset.servicePagesReady === 'true') return;
         page.dataset.servicePagesReady = 'true';
 
-        // Страница «Дизайн-проект», блок «3D-визуализация»: декодируем фото до показа; последний быстрый выбор побеждает.
+        // Дизайн-проект → галереи → показываем последний выбранный кадр после декодирования.
         page.querySelectorAll('.project-gallery').forEach((gallery) => {
             const images = [...gallery.querySelectorAll('.project-gallery__image')];
             const thumbnails = [...gallery.querySelectorAll('.project-gallery__thumbnail')];
             const status = gallery.querySelector('.project-gallery__status');
-            if (!images.length || images.length !== thumbnails.length) return;
+            const caption = gallery.querySelector('.project-gallery__caption');
+            if (!images.length) return;
+            const previous = gallery.querySelector('.project-gallery__arrow--previous');
+            const next = gallery.querySelector('.project-gallery__arrow--next');
+            if (images.length === 1) {
+                if (previous) previous.hidden = true;
+                if (next) next.hidden = true;
+                return;
+            }
             let index = 0;
             let request = 0;
             async function show(next) {
@@ -31,11 +39,10 @@
                     image.setAttribute('aria-hidden', String(i !== target));
                 });
                 thumbnails.forEach((button, i) => button.setAttribute('aria-pressed', String(i === target)));
+                if (caption) caption.textContent = images[target].dataset.caption || images[target].alt;
                 if (status) status.textContent = 'Изображение ' + (target + 1) + ' из ' + images.length + ': ' + images[target].alt;
             }
             thumbnails.forEach((button, i) => button.addEventListener('click', () => show(i)));
-            const previous = gallery.querySelector('.project-gallery__arrow--previous');
-            const next = gallery.querySelector('.project-gallery__arrow--next');
             if (previous) previous.addEventListener('click', () => show(index - 1));
             if (next) next.addEventListener('click', () => show(index + 1));
             gallery.addEventListener('keydown', (event) => {

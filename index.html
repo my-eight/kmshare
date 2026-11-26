@@ -397,6 +397,57 @@
             margin-top: 24px;
         }
     }
+    /* Дизайн-проект → реализованные проекты → ссылки на мебель в описании. */
+    .project-case__description a {
+        color: var(--color-primary);
+        text-decoration: underline;
+        text-underline-offset: 2px;
+    }
+
+    /* Дизайн-проект → реализованные проекты → галерея занимает колонку карточки. */
+    .project-case .project-gallery.project-case__gallery {
+        --project-image-radius: 10px;
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        margin: 0;
+    }
+
+    .project-case__gallery .project-gallery__stage {
+        flex: 1 0 auto;
+        margin: 0;
+        border-radius: var(--project-image-radius);
+        aspect-ratio: 710 / 544;
+    }
+
+    .project-case__gallery .project-gallery__arrow[hidden] {
+        display: none;
+    }
+
+    .project-case__gallery .project-gallery__caption {
+        position: absolute;
+        inset: auto 0 0;
+        z-index: 1;
+        margin: 0;
+        padding: 8px 12px;
+        color: #fff;
+        background: rgba(30, 38, 46, 0.94);
+        border-radius: 0 0 var(--project-image-radius) var(--project-image-radius);
+        font-size: 14px;
+        line-height: 1.3;
+        text-align: center;
+    }
+
+    @media (max-width: 620px) {
+        .project-case .project-gallery.project-case__gallery {
+            --project-image-radius: 8px;
+            order: -1;
+        }
+
+        .project-case__gallery .project-gallery__stage {
+            aspect-ratio: 335 / 244;
+        }
+    }
 </style>
 </head>
 <body class=""><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
@@ -1884,6 +1935,103 @@
 <img alt="" class="design-hero__image" height="444" src="upload/iblock/ff7/94a7l02t3r983u3yi0pjkgtqb436ohyo.jpg" width="688"/>
 </div>
 </div>
+</div>
+</section>
+<!-- Страница «Дизайн-проект». Конец блока: первый экран -->
+<!-- Страница «Дизайн-проект». Блок: способы получения бесплатного дизайн-проекта -->
+<section aria-labelledby="design-methods-title" class="design-methods">
+<div class="container">
+<h2 class="design-methods__title" id="design-methods-title">Три способа получить дизайн-проект бесплатно</h2>
+<div class="design-methods__grid">
+<article class="method-card">
+<div class="method-card__top">
+<span aria-hidden="true" class="method-card__icon">
+<img alt="" height="32" src="upload/iblock/632/qvyizgi7mon3jm3z22p7wp30m4i7qrko.svg" width="32"/>
+</span>
+<div class="method-card__badges">
+<span class="method-card__badge method-card__badge--accent">Самый быстрый</span>
+<span class="method-card__badge">Быстро</span>
+</div>
+</div>
+<h3 class="method-card__title">Онлайн</h3>
+<p class="method-card__subtitle">Не выходя из дома</p>
+<ul class="method-card__list">
+<li>Ответьте на 5 вопросов в онлайн-форме</li>
+<li>Получите предложение по расстановке мебели + расчёт стоимости</li>
+<li>Точность расчёта — 95%</li>
+<li>Дополнительно: отправьте видео помещения в мессенджер для точного подбора размеров и цвета</li>
+</ul>
+<div class="method-card__footer">
+<div class="method-card__result method-card__result--online">
+<p>
+<span aria-hidden="true" class="method-card__result-icon method-card__result-icon--bolt"></span>
+                                                                                                Готово за 15 минут                                            </p>
+<span>Преимущество: скорость получения предложения</span>
+</div>
+<p class="method-card__note">Дизайн проект бесплатно*<br/>3D визуализация от трех дней стоимость от 1&nbsp;500 руб<br/>(<em>засчитывается как скидка при покупке мебели</em>)*</p>
+<button class="button button-bord method-card__button" data-remodal-target="service-request" data-request-title="Получение дизайн-проекта онлайн" data-service-request="online" type="button">Заполнить форму онлайн</button>
+</div>
+</article>
+<article class="method-card">
+<div class="method-card__top">
+<span aria-hidden="true" class="method-card__icon">
+<img alt="" height="32" src="upload/iblock/e3b/j0f3txsrpk1p5gxp1gpi0zeqtr129mha.svg" width="32"/>
+</span>
+<div class="method-card__badges">
+<span class="method-card__badge method-card__badge--accent">Самый быстрый</span>
+<span class="method-card__badge">Без хлопот</span>
+<span class="method-card__badge">Тест вживую</span>
+<span class="method-card__badge">Быстро</span>
+</div>
+</div>
+<h3 class="method-card__title">В нашем шоу-руме</h3>
+<p class="method-card__subtitle">800 м² в Краснодаре</p>
+<ul class="method-card__list">
+<li>Специалист подготовит предложение по расстановке мебели в вашем присутствии</li>
+<li>Протестируйте выбранное кресло, посидите за столом</li>
+<li>Оцените фактуру и цвет без искажений монитора и камеры</li>
+</ul>
+<div class="method-card__footer">
+<div class="method-card__result method-card__result--showroom">
+<p>
+<img alt="" aria-hidden="true" class="method-card__result-icon" src="local/templates/main/public/service-pages/icons/eye.svg"/>
+                                                                                                Готово за 15 минут                                            </p>
+<span>Преимущество: живое тестирование мебели</span>
+</div>
+<p class="method-card__note">Дизайн проект бесплатно*<br/>3D визуализация от трех дней стоимость от 1&nbsp;500 руб<br/>(<em>засчитывается как скидка при покупке мебели</em>)*</p>
+<button class="button button-bord method-card__button" data-remodal-target="service-request" data-request-title="Запись в шоу-рум для дизайн-проекта" data-service-request="showroom" type="button">Записаться в шоу-рум</button>
+</div>
+</article>
+<article class="method-card">
+<div class="method-card__top">
+<span aria-hidden="true" class="method-card__icon">
+<img alt="" height="32" src="upload/iblock/5b9/bqdkga90b41kom91cjvri9w4laufd3b1.svg" width="32"/>
+</span>
+<div class="method-card__badges">
+<span class="method-card__badge">Без хлопот</span>
+</div>
+</div>
+<h3 class="method-card__title">Выезд специалиста</h3>
+<p class="method-card__subtitle">Приедем сами, бесплатно</p>
+<ul class="method-card__list">
+<li>Заполните форму на сайте</li>
+<li>Специалист свяжется и согласует время</li>
+<li>Выезд к заказчику: замер, выбор цветовых решений</li>
+<li>Предложение по расстановке + расчёт в течение 1–2 дней</li>
+</ul>
+<div class="method-card__footer">
+<div class="method-card__result method-card__result--specialist">
+<p>
+<span aria-hidden="true" class="method-card__result-icon method-card__result-icon--measure"></span>
+                                                                                                Готово за 1–2 дня                                            </p>
+<span>Преимущество: точный замер на месте</span>
+</div>
+<p class="method-card__note">Дизайн проект бесплатно*<br/>3D визуализация от трех дней стоимость от 1&nbsp;500 руб<br/>(<em>засчитывается как скидка при покупке мебели</em>)*</p>
+<button class="button button-bord method-card__button" data-remodal-target="service-request" data-request-title="Выезд специалиста для дизайн-проекта" data-service-request="specialist" type="button">Вызвать специалиста</button>
+</div>
+</article>
+</div>
+<!-- Дизайн-проект → этапы работы → последовательность после способов получения проекта. -->
 <ol aria-label="Этапы работы" class="design-steps" id="design-steps" role="list">
 <li class="design-steps__item">
 <img alt="" class="design-steps__icon" height="26" src="local/templates/main/public/service-pages/icons/ruler.svg" width="26"/>
@@ -1923,103 +2071,218 @@
 </ol>
 </div>
 </section>
-<!-- Страница «Дизайн-проект». Конец блока: первый экран и этапы работы -->
-<!-- Страница «Дизайн-проект». Блок: способы получения бесплатного дизайн-проекта -->
-<section aria-labelledby="design-methods-title" class="design-methods">
+<!-- Страница «Дизайн-проект». Конец блока: способы получения бесплатного дизайн-проекта -->
+<!-- Страница «Дизайн-проект», блок «Проекты»: категории из БД, все работы категории и видимые пометки примеров. -->
+<section aria-labelledby="projects-title" class="projects" id="projects">
 <div class="container">
-<h2 class="design-methods__title" id="design-methods-title">Три способа получить дизайн-проект бесплатно</h2>
-<div class="design-methods__grid">
-<article class="method-card">
-<div class="method-card__top">
-<span aria-hidden="true" class="method-card__icon">
-<img alt="" height="32" src="upload/iblock/632/qvyizgi7mon3jm3z22p7wp30m4i7qrko.svg" width="32"/>
-</span>
-<div class="method-card__badges">
-<span class="method-card__badge method-card__badge--accent">Самый быстрый</span>
-<span class="method-card__badge">Быстро</span>
+<h2 class="projects__title" id="projects-title">Реализованные дизайн-проекты</h2> <div class="projects__description">Мы помогаем подобрать мебель и продумываем её размещение с учётом особенностей помещения, рабочих процессов и потребностей сотрудников.</div> <div aria-label="Категории проектов" class="projects__tabs" hidden="">
+<button class="projects__tab" data-category="0" id="projects-tab-0" type="button">
+<img alt="" aria-hidden="true" src="local/templates/main/public/service-pages/icons/computer.svg"/>IT-компании                    </button>
+<button class="projects__tab" data-category="1" id="projects-tab-1" type="button">
+<img alt="" aria-hidden="true" src="local/templates/main/public/service-pages/icons/calculator.svg"/>Бухгалтерия                    </button>
+<button class="projects__tab" data-category="2" id="projects-tab-2" type="button">
+<img alt="" aria-hidden="true" src="local/templates/main/public/service-pages/icons/government.svg"/>Госучреждения                    </button>
+<button class="projects__tab" data-category="3" id="projects-tab-3" type="button">
+<img alt="" aria-hidden="true" src="local/templates/main/public/service-pages/icons/medical.svg"/>Медицина                    </button>
+<button class="projects__tab" data-category="4" id="projects-tab-4" type="button">
+<img alt="" aria-hidden="true" src="local/templates/main/public/service-pages/icons/education.svg"/>Образование                    </button>
+<button class="projects__tab" data-category="5" id="projects-tab-5" type="button">
+<img alt="" aria-hidden="true" src="local/templates/main/public/service-pages/icons/factory.svg"/>Производство                    </button>
+<button class="projects__tab" data-category="6" id="projects-tab-6" type="button">
+<img alt="" aria-hidden="true" src="local/templates/main/public/service-pages/icons/shield.svg"/>Страхование                    </button>
+<button class="projects__tab" data-category="7" id="projects-tab-7" type="button">
+<img alt="" aria-hidden="true" src="local/templates/main/public/service-pages/icons/office.svg"/>Open Space                    </button>
+</div>
+<div class="projects__panels">
+<div class="projects__panel" data-project-category="0" id="projects-panel-0">
+<article aria-labelledby="project-case-0-0-title" class="project-case is-active">
+<div class="project-case__content">
+<p class="project-case__example">Пример дизайн-проекта</p> <ul aria-label="Параметры проекта" class="project-case__meta">
+<li><img alt="" aria-hidden="true" src="local/templates/main/public/service-pages/icons/area.svg"/>450 м²</li><li><img alt="" aria-hidden="true" src="local/templates/main/public/service-pages/icons/workplaces.svg"/>35 рабочих мест</li><li><img alt="" aria-hidden="true" src="local/templates/main/public/service-pages/icons/location.svg"/>Краснодар</li> </ul>
+<h3 class="project-case__title" id="project-case-0-0-title">Офис под ключ для IT‑компании</h3>
+<div class="project-case__description">Оснащение офиса «под ключ» — от кабинета руководителя до рабочих мест сотрудников и зон отдыха. Открытое пространство на 35 рабочих мест с гибким зонированием. Для рабочих мест подойдут <a href="#">столы с регулировкой высоты из каталога</a>.</div> <ul class="project-case__features"><li>Эргономичные рабочие места с регулируемыми столами</li><li>Переговорная комната на 10 человек</li><li>Зона отдыха и кофе-пойнт</li><li>Кабинет руководителя с акустической отделкой</li></ul> <div class="project-case__footer">
+<button class="button button-primary project-case__button" data-remodal-target="service-request" data-request-title="Консультация по дизайн-проекту" data-service-request="consultation" type="button">Получить консультацию</button>
+<p class="project-case__note">Бесплатно, ответим за 15 минут</p>
 </div>
 </div>
-<h3 class="method-card__title">Онлайн</h3>
-<p class="method-card__subtitle">Не выходя из дома</p>
-<ul class="method-card__list">
-<li>Ответьте на 5 вопросов в онлайн-форме</li>
-<li>Получите предложение по расстановке мебели + расчёт стоимости</li>
-<li>Точность расчёта — 95%</li>
-<li>Дополнительно: отправьте видео помещения в мессенджер для точного подбора размеров и цвета</li>
-</ul>
-<div class="method-card__footer">
-<div class="method-card__result method-card__result--online">
-<p>
-<span aria-hidden="true" class="method-card__result-icon method-card__result-icon--bolt"></span>
-                                                                                                Готово за 15 минут                                            </p>
-<span>Преимущество: скорость получения предложения</span>
+<div class="project-gallery project-case__gallery" role="region" aria-roledescription="карусель" aria-label="Офис под ключ для IT‑компании">
+<figure class="project-gallery__stage">
+<img class="project-gallery__image is-active" src="upload/iblock/007/8z3udpxfep5gc3d603iu8ku2udusdmnc.jpg" alt="Офис под ключ для IT‑компании" width="710" height="544" loading="lazy" data-caption="Рабочие места IT-команды"/>
+<img class="project-gallery__image" src="preview-assets/project-galleries/it-1.jpg" alt="Переговорная команды" width="1100" height="850" loading="lazy" aria-hidden="true" data-caption="Визуализация — Переговорная команды"/>
+<img class="project-gallery__image" src="preview-assets/project-galleries/it-2.jpg" alt="Зона отдыха команды" width="1100" height="850" loading="lazy" aria-hidden="true" data-caption="Визуализация — Зона отдыха команды"/>
+<button class="project-gallery__arrow project-gallery__arrow--previous" type="button" aria-label="Предыдущее изображение"><img src="local/templates/main/public/service-pages/icons/chevron.svg" alt=""/></button>
+<button class="project-gallery__arrow project-gallery__arrow--next" type="button" aria-label="Следующее изображение"><img src="local/templates/main/public/service-pages/icons/chevron.svg" alt=""/></button>
+<figcaption class="project-gallery__caption">Рабочие места IT-команды</figcaption>
+</figure>
+<p class="visually-hidden project-gallery__status" aria-live="polite" aria-atomic="true"></p>
+</div> </article>
 </div>
-<p class="method-card__note">3D-визуализация от 3 дней</p>
-<button class="button button-bord method-card__button" data-remodal-target="service-request" data-request-title="Получение дизайн-проекта онлайн" data-service-request="online" type="button">Заполнить форму онлайн</button>
-</div>
-</article>
-<article class="method-card">
-<div class="method-card__top">
-<span aria-hidden="true" class="method-card__icon">
-<img alt="" height="32" src="upload/iblock/e3b/j0f3txsrpk1p5gxp1gpi0zeqtr129mha.svg" width="32"/>
-</span>
-<div class="method-card__badges">
-<span class="method-card__badge method-card__badge--accent">Самый быстрый</span>
-<span class="method-card__badge">Без хлопот</span>
-<span class="method-card__badge">Тест вживую</span>
-<span class="method-card__badge">Быстро</span>
+<div class="projects__panel" data-project-category="1" id="projects-panel-1">
+<article aria-labelledby="project-case-1-0-title" class="project-case is-active">
+<div class="project-case__content">
+<p class="project-case__example">Концепция интерьера</p> <ul aria-label="Параметры проекта" class="project-case__meta">
+<li><img alt="" aria-hidden="true" src="local/templates/main/public/service-pages/icons/area.svg"/>180 м²</li><li><img alt="" aria-hidden="true" src="local/templates/main/public/service-pages/icons/workplaces.svg"/>12 рабочих мест</li> </ul>
+<h3 class="project-case__title" id="project-case-1-0-title">Рабочее пространство для бухгалтерии</h3>
+<div class="project-case__description">Типовой офис бухгалтерской службы: удобные рабочие места, хранение документов и отдельная зона для встреч. Планировка помогает сосредоточиться и держать всё необходимое под рукой. Для хранения отчётности можно подобрать <a href="#">шкафы для документов в каталоге</a>.</div> <ul class="project-case__features"><li>Рабочие столы с местом для двух мониторов</li><li>Закрытые шкафы для документов и архива</li><li>Небольшая переговорная для встреч с клиентами</li><li>Акустические экраны между рабочими местами</li></ul> <div class="project-case__footer">
+<button class="button button-primary project-case__button" data-remodal-target="service-request" data-request-title="Консультация по дизайн-проекту" data-service-request="consultation" type="button">Получить консультацию</button>
+<p class="project-case__note">Бесплатно, ответим за 15 минут</p>
 </div>
 </div>
-<h3 class="method-card__title">В нашем шоу-руме</h3>
-<p class="method-card__subtitle">800 м² в Краснодаре</p>
-<ul class="method-card__list">
-<li>Специалист подготовит предложение по расстановке мебели в вашем присутствии</li>
-<li>Протестируйте выбранное кресло, посидите за столом</li>
-<li>Оцените фактуру и цвет без искажений монитора и камеры</li>
-</ul>
-<div class="method-card__footer">
-<div class="method-card__result method-card__result--showroom">
-<p>
-<img alt="" aria-hidden="true" class="method-card__result-icon" src="local/templates/main/public/service-pages/icons/eye.svg"/>
-                                                                                                Готово за 15 минут                                            </p>
-<span>Преимущество: живое тестирование мебели</span>
+<div class="project-gallery project-case__gallery" role="region" aria-roledescription="карусель" aria-label="Рабочее пространство для бухгалтерии">
+<figure class="project-gallery__stage">
+<img class="project-gallery__image is-active" src="upload/iblock/44e/jqchmhl0g1301d8db2uyxni6py75ugb7.png" alt="Рабочее пространство для бухгалтерии" width="710" height="544" loading="lazy" data-caption="Офис бухгалтерии"/>
+<img class="project-gallery__image" src="preview-assets/project-galleries/accounting-1.jpg" alt="Рабочая зона" width="1100" height="850" loading="lazy" aria-hidden="true" data-caption="Визуализация — Рабочая зона"/>
+<img class="project-gallery__image" src="preview-assets/project-galleries/accounting-2.jpg" alt="Архив документов" width="1100" height="850" loading="lazy" aria-hidden="true" data-caption="Визуализация — Архив документов"/>
+<button class="project-gallery__arrow project-gallery__arrow--previous" type="button" aria-label="Предыдущее изображение"><img src="local/templates/main/public/service-pages/icons/chevron.svg" alt=""/></button>
+<button class="project-gallery__arrow project-gallery__arrow--next" type="button" aria-label="Следующее изображение"><img src="local/templates/main/public/service-pages/icons/chevron.svg" alt=""/></button>
+<figcaption class="project-gallery__caption">Офис бухгалтерии</figcaption>
+</figure>
+<p class="visually-hidden project-gallery__status" aria-live="polite" aria-atomic="true"></p>
+</div> </article>
 </div>
-<p class="method-card__note">3D-визуализация от 3 дней</p>
-<button class="button button-bord method-card__button" data-remodal-target="service-request" data-request-title="Запись в шоу-рум для дизайн-проекта" data-service-request="showroom" type="button">Записаться в шоу-рум</button>
-</div>
-</article>
-<article class="method-card">
-<div class="method-card__top">
-<span aria-hidden="true" class="method-card__icon">
-<img alt="" height="32" src="upload/iblock/5b9/bqdkga90b41kom91cjvri9w4laufd3b1.svg" width="32"/>
-</span>
-<div class="method-card__badges">
-<span class="method-card__badge">Без хлопот</span>
+<div class="projects__panel" data-project-category="2" id="projects-panel-2">
+<article aria-labelledby="project-case-2-0-title" class="project-case is-active">
+<div class="project-case__content">
+<p class="project-case__example">Концепция интерьера</p> <ul aria-label="Параметры проекта" class="project-case__meta">
+<li><img alt="" aria-hidden="true" src="local/templates/main/public/service-pages/icons/area.svg"/>320 м²</li><li><img alt="" aria-hidden="true" src="local/templates/main/public/service-pages/icons/workplaces.svg"/>20 рабочих мест</li> </ul>
+<h3 class="project-case__title" id="project-case-2-0-title">Пространство для госучреждения</h3>
+<div class="project-case__description">Типовая планировка учреждения с зоной приёма посетителей и кабинетами сотрудников. Рабочие процессы разделены, а маршруты посетителей организованы понятно и удобно. Для зоны приёма посетителей посмотрите <a href="#">стойки ресепшен в каталоге</a>.</div> <ul class="project-case__features"><li>Стойка приёма с доступной низкой секцией</li><li>Рабочие места специалистов с перегородками</li><li>Зона ожидания для посетителей</li><li>Системы хранения служебных документов</li></ul> <div class="project-case__footer">
+<button class="button button-primary project-case__button" data-remodal-target="service-request" data-request-title="Консультация по дизайн-проекту" data-service-request="consultation" type="button">Получить консультацию</button>
+<p class="project-case__note">Бесплатно, ответим за 15 минут</p>
 </div>
 </div>
-<h3 class="method-card__title">Выезд специалиста</h3>
-<p class="method-card__subtitle">Приедем сами, бесплатно</p>
-<ul class="method-card__list">
-<li>Заполните форму на сайте</li>
-<li>Специалист свяжется и согласует время</li>
-<li>Выезд к заказчику: замер, выбор цветовых решений</li>
-<li>Предложение по расстановке + расчёт в течение 1–2 дней</li>
-</ul>
-<div class="method-card__footer">
-<div class="method-card__result method-card__result--specialist">
-<p>
-<span aria-hidden="true" class="method-card__result-icon method-card__result-icon--measure"></span>
-                                                                                                Готово за 1–2 дня                                            </p>
-<span>Преимущество: точный замер на месте</span>
+<div class="project-gallery project-case__gallery" role="region" aria-roledescription="карусель" aria-label="Пространство для госучреждения">
+<figure class="project-gallery__stage">
+<img class="project-gallery__image is-active" src="upload/iblock/ec5/e11kagqo5ko7peojymekot91q8x8zdzt.png" alt="Пространство для госучреждения" width="710" height="544" loading="lazy" data-caption="Офис госучреждения"/>
+<img class="project-gallery__image" src="preview-assets/project-galleries/government-1.jpg" alt="Стойка приёма" width="1100" height="850" loading="lazy" aria-hidden="true" data-caption="Визуализация — Стойка приёма"/>
+<img class="project-gallery__image" src="preview-assets/project-galleries/government-2.jpg" alt="Зал ожидания" width="1100" height="850" loading="lazy" aria-hidden="true" data-caption="Визуализация — Зал ожидания"/>
+<button class="project-gallery__arrow project-gallery__arrow--previous" type="button" aria-label="Предыдущее изображение"><img src="local/templates/main/public/service-pages/icons/chevron.svg" alt=""/></button>
+<button class="project-gallery__arrow project-gallery__arrow--next" type="button" aria-label="Следующее изображение"><img src="local/templates/main/public/service-pages/icons/chevron.svg" alt=""/></button>
+<figcaption class="project-gallery__caption">Офис госучреждения</figcaption>
+</figure>
+<p class="visually-hidden project-gallery__status" aria-live="polite" aria-atomic="true"></p>
+</div> </article>
 </div>
-<p class="method-card__note">3D-визуализация от 3 дней</p>
-<button class="button button-bord method-card__button" data-remodal-target="service-request" data-request-title="Выезд специалиста для дизайн-проекта" data-service-request="specialist" type="button">Вызвать специалиста</button>
+<div class="projects__panel" data-project-category="3" id="projects-panel-3">
+<article aria-labelledby="project-case-3-0-title" class="project-case is-active">
+<div class="project-case__content">
+<p class="project-case__example">Концепция интерьера</p> <ul aria-label="Параметры проекта" class="project-case__meta">
+<li><img alt="" aria-hidden="true" src="local/templates/main/public/service-pages/icons/area.svg"/>240 м²</li><li><img alt="" aria-hidden="true" src="local/templates/main/public/service-pages/icons/workplaces.svg"/>14 рабочих мест</li> </ul>
+<h3 class="project-case__title" id="project-case-3-0-title">Приёмная и офис медицинского центра</h3>
+<div class="project-case__description">Типовая концепция для медицинского центра: ресепшен, комфортная зона ожидания и рабочие места администраторов. Спокойные оттенки и простая навигация создают уютную обстановку. Для приёмной подойдут <a href="#">кресла и диваны для зон ожидания из каталога</a>.</div> <ul class="project-case__features"><li>Ресепшен с удобными местами администраторов</li><li>Мягкие кресла для пациентов и сопровождающих</li><li>Мебель с поверхностями, удобными для ухода</li><li>Закрытое хранение документов и расходников</li></ul> <div class="project-case__footer">
+<button class="button button-primary project-case__button" data-remodal-target="service-request" data-request-title="Консультация по дизайн-проекту" data-service-request="consultation" type="button">Получить консультацию</button>
+<p class="project-case__note">Бесплатно, ответим за 15 минут</p>
 </div>
-</article>
+</div>
+<div class="project-gallery project-case__gallery" role="region" aria-roledescription="карусель" aria-label="Приёмная и офис медицинского центра">
+<figure class="project-gallery__stage">
+<img class="project-gallery__image is-active" src="upload/iblock/b13/uib6jc4muiy8xsui1h6jvyas6p2p3eoy.png" alt="Приёмная и офис медицинского центра" width="710" height="544" loading="lazy" data-caption="Офис медцентра"/>
+<img class="project-gallery__image" src="preview-assets/project-galleries/medical-1.jpg" alt="Ресепшен клиники" width="1100" height="850" loading="lazy" aria-hidden="true" data-caption="Визуализация — Ресепшен клиники"/>
+<img class="project-gallery__image" src="preview-assets/project-galleries/medical-2.jpg" alt="Зона ожидания" width="1100" height="850" loading="lazy" aria-hidden="true" data-caption="Визуализация — Зона ожидания"/>
+<button class="project-gallery__arrow project-gallery__arrow--previous" type="button" aria-label="Предыдущее изображение"><img src="local/templates/main/public/service-pages/icons/chevron.svg" alt=""/></button>
+<button class="project-gallery__arrow project-gallery__arrow--next" type="button" aria-label="Следующее изображение"><img src="local/templates/main/public/service-pages/icons/chevron.svg" alt=""/></button>
+<figcaption class="project-gallery__caption">Офис медцентра</figcaption>
+</figure>
+<p class="visually-hidden project-gallery__status" aria-live="polite" aria-atomic="true"></p>
+</div> </article>
+</div>
+<div class="projects__panel" data-project-category="4" id="projects-panel-4">
+<article aria-labelledby="project-case-4-0-title" class="project-case is-active">
+<div class="project-case__content">
+<p class="project-case__example">Концепция интерьера</p> <ul aria-label="Параметры проекта" class="project-case__meta">
+<li><img alt="" aria-hidden="true" src="local/templates/main/public/service-pages/icons/area.svg"/>280 м²</li><li><img alt="" aria-hidden="true" src="local/templates/main/public/service-pages/icons/workplaces.svg"/>24 учебных места</li> </ul>
+<h3 class="project-case__title" id="project-case-4-0-title">Учебное пространство для команд</h3>
+<div class="project-case__description">Типовая концепция учебного центра с гибкой расстановкой мебели. Пространство подходит для занятий, групповой работы и презентаций, а планировку легко менять под формат обучения. Для занятий в группах можно выбрать <a href="#">модульные столы в каталоге</a>.</div> <ul class="project-case__features"><li>Модульные столы для занятий и работы в группах</li><li>Удобные стулья для длительного обучения</li><li>Рабочее место преподавателя и экран</li><li>Стеллажи для учебных материалов</li></ul> <div class="project-case__footer">
+<button class="button button-primary project-case__button" data-remodal-target="service-request" data-request-title="Консультация по дизайн-проекту" data-service-request="consultation" type="button">Получить консультацию</button>
+<p class="project-case__note">Бесплатно, ответим за 15 минут</p>
+</div>
+</div>
+<div class="project-gallery project-case__gallery" role="region" aria-roledescription="карусель" aria-label="Учебное пространство для команд">
+<figure class="project-gallery__stage">
+<img class="project-gallery__image is-active" src="upload/iblock/4df/qcegt9ka702skgee8z9raqnclr490oh0.png" alt="Учебное пространство для команд" width="710" height="544" loading="lazy" data-caption="Учебное пространство"/>
+<img class="project-gallery__image" src="preview-assets/project-galleries/education-1.jpg" alt="Учебная аудитория" width="1100" height="850" loading="lazy" aria-hidden="true" data-caption="Визуализация — Учебная аудитория"/>
+<img class="project-gallery__image" src="preview-assets/project-galleries/education-2.jpg" alt="Комната для групп" width="1100" height="850" loading="lazy" aria-hidden="true" data-caption="Визуализация — Комната для групп"/>
+<button class="project-gallery__arrow project-gallery__arrow--previous" type="button" aria-label="Предыдущее изображение"><img src="local/templates/main/public/service-pages/icons/chevron.svg" alt=""/></button>
+<button class="project-gallery__arrow project-gallery__arrow--next" type="button" aria-label="Следующее изображение"><img src="local/templates/main/public/service-pages/icons/chevron.svg" alt=""/></button>
+<figcaption class="project-gallery__caption">Учебное пространство</figcaption>
+</figure>
+<p class="visually-hidden project-gallery__status" aria-live="polite" aria-atomic="true"></p>
+</div> </article>
+</div>
+<div class="projects__panel" data-project-category="5" id="projects-panel-5">
+<article aria-labelledby="project-case-5-0-title" class="project-case is-active">
+<div class="project-case__content">
+<p class="project-case__example">Концепция интерьера</p> <ul aria-label="Параметры проекта" class="project-case__meta">
+<li><img alt="" aria-hidden="true" src="local/templates/main/public/service-pages/icons/area.svg"/>360 м²</li><li><img alt="" aria-hidden="true" src="local/templates/main/public/service-pages/icons/workplaces.svg"/>26 рабочих мест</li> </ul>
+<h3 class="project-case__title" id="project-case-5-0-title">Офис производственного предприятия</h3>
+<div class="project-case__description">Типовой офис инженерной и административной команды рядом с производством. Практичные материалы и продуманное хранение помогают организовать работу с чертежами и документацией. Для инженерных кабинетов подойдут <a href="#">рабочие столы из каталога</a> с местом для чертежей.</div> <ul class="project-case__features"><li>Рабочие места инженеров и специалистов</li><li>Прочные столы для ежедневной нагрузки</li><li>Шкафы и тумбы для чертежей и документов</li><li>Отдельная зона для рабочих совещаний</li></ul> <div class="project-case__footer">
+<button class="button button-primary project-case__button" data-remodal-target="service-request" data-request-title="Консультация по дизайн-проекту" data-service-request="consultation" type="button">Получить консультацию</button>
+<p class="project-case__note">Бесплатно, ответим за 15 минут</p>
+</div>
+</div>
+<div class="project-gallery project-case__gallery" role="region" aria-roledescription="карусель" aria-label="Офис производственного предприятия">
+<figure class="project-gallery__stage">
+<img class="project-gallery__image is-active" src="upload/iblock/bb0/2fpx9lgwbs20ujs4l7is2o5z5fivz35c.png" alt="Офис производственного предприятия" width="710" height="544" loading="lazy" data-caption="Офис предприятия"/>
+<img class="project-gallery__image" src="preview-assets/project-galleries/manufacturing-1.jpg" alt="Кабинет инженеров" width="1100" height="850" loading="lazy" aria-hidden="true" data-caption="Визуализация — Кабинет инженеров"/>
+<img class="project-gallery__image" src="preview-assets/project-galleries/manufacturing-2.jpg" alt="Проектная комната" width="1100" height="850" loading="lazy" aria-hidden="true" data-caption="Визуализация — Проектная комната"/>
+<button class="project-gallery__arrow project-gallery__arrow--previous" type="button" aria-label="Предыдущее изображение"><img src="local/templates/main/public/service-pages/icons/chevron.svg" alt=""/></button>
+<button class="project-gallery__arrow project-gallery__arrow--next" type="button" aria-label="Следующее изображение"><img src="local/templates/main/public/service-pages/icons/chevron.svg" alt=""/></button>
+<figcaption class="project-gallery__caption">Офис предприятия</figcaption>
+</figure>
+<p class="visually-hidden project-gallery__status" aria-live="polite" aria-atomic="true"></p>
+</div> </article>
+</div>
+<div class="projects__panel" data-project-category="6" id="projects-panel-6">
+<article aria-labelledby="project-case-6-0-title" class="project-case is-active">
+<div class="project-case__content">
+<p class="project-case__example">Концепция интерьера</p> <ul aria-label="Параметры проекта" class="project-case__meta">
+<li><img alt="" aria-hidden="true" src="local/templates/main/public/service-pages/icons/area.svg"/>210 м²</li><li><img alt="" aria-hidden="true" src="local/templates/main/public/service-pages/icons/workplaces.svg"/>16 рабочих мест</li> </ul>
+<h3 class="project-case__title" id="project-case-6-0-title">Клиентский офис страховой компании</h3>
+<div class="project-case__description">Типовая концепция офиса для консультаций и оформления документов. Открытая зона встречи клиентов сочетается с отдельными местами для спокойного и конфиденциального общения. Разделить клиентские зоны помогут <a href="#">офисные перегородки из каталога</a>.</div> <ul class="project-case__features"><li>Столы для персональных консультаций</li><li>Акустические перегородки между зонами приёма</li><li>Удобная зона ожидания посетителей</li><li>Закрытые шкафы для договоров и документов</li></ul> <div class="project-case__footer">
+<button class="button button-primary project-case__button" data-remodal-target="service-request" data-request-title="Консультация по дизайн-проекту" data-service-request="consultation" type="button">Получить консультацию</button>
+<p class="project-case__note">Бесплатно, ответим за 15 минут</p>
+</div>
+</div>
+<div class="project-gallery project-case__gallery" role="region" aria-roledescription="карусель" aria-label="Клиентский офис страховой компании">
+<figure class="project-gallery__stage">
+<img class="project-gallery__image is-active" src="upload/iblock/e0d/epzjp73v1b0svfrn60vn9z7qwwv72iye.png" alt="Клиентский офис страховой компании" width="710" height="544" loading="lazy" data-caption="Офис страховой компании"/>
+<img class="project-gallery__image" src="preview-assets/project-galleries/insurance-1.jpg" alt="Клиентская зона" width="1100" height="850" loading="lazy" aria-hidden="true" data-caption="Визуализация — Клиентская зона"/>
+<img class="project-gallery__image" src="preview-assets/project-galleries/insurance-2.jpg" alt="Кабинет консультаций" width="1100" height="850" loading="lazy" aria-hidden="true" data-caption="Визуализация — Кабинет консультаций"/>
+<button class="project-gallery__arrow project-gallery__arrow--previous" type="button" aria-label="Предыдущее изображение"><img src="local/templates/main/public/service-pages/icons/chevron.svg" alt=""/></button>
+<button class="project-gallery__arrow project-gallery__arrow--next" type="button" aria-label="Следующее изображение"><img src="local/templates/main/public/service-pages/icons/chevron.svg" alt=""/></button>
+<figcaption class="project-gallery__caption">Офис страховой компании</figcaption>
+</figure>
+<p class="visually-hidden project-gallery__status" aria-live="polite" aria-atomic="true"></p>
+</div> </article>
+</div>
+<div class="projects__panel" data-project-category="7" id="projects-panel-7">
+<article aria-labelledby="project-case-7-0-title" class="project-case is-active">
+<div class="project-case__content">
+<p class="project-case__example">Концепция интерьера</p> <ul aria-label="Параметры проекта" class="project-case__meta">
+<li><img alt="" aria-hidden="true" src="local/templates/main/public/service-pages/icons/area.svg"/>520 м²</li><li><img alt="" aria-hidden="true" src="local/templates/main/public/service-pages/icons/workplaces.svg"/>48 рабочих мест</li> </ul>
+<h3 class="project-case__title" id="project-case-7-0-title">Гибкий Open Space для большой команды</h3>
+<div class="project-case__description">Типовая концепция открытого офиса с рабочими местами, переговорными и зонами отдыха. Зонирование поддерживает командную работу и помогает найти место для сосредоточенных задач. Для общей рабочей зоны можно подобрать <a href="#">бенч-системы в каталоге</a>.</div> <ul class="project-case__features"><li>Бенч-системы с удобной прокладкой кабелей</li><li>Акустические экраны и мягкое зонирование</li><li>Переговорные для встреч небольших команд</li><li>Зелёные островки и зона неформального общения</li></ul> <div class="project-case__footer">
+<button class="button button-primary project-case__button" data-remodal-target="service-request" data-request-title="Консультация по дизайн-проекту" data-service-request="consultation" type="button">Получить консультацию</button>
+<p class="project-case__note">Бесплатно, ответим за 15 минут</p>
+</div>
+</div>
+<div class="project-gallery project-case__gallery" role="region" aria-roledescription="карусель" aria-label="Гибкий Open Space для большой команды">
+<figure class="project-gallery__stage">
+<img class="project-gallery__image is-active" src="upload/iblock/5e4/pjtjrolx9d3s3zgkhx7iju1bwxl3935y.png" alt="Гибкий Open Space для большой команды" width="710" height="544" loading="lazy" data-caption="Открытый офис"/>
+<img class="project-gallery__image" src="preview-assets/project-galleries/open-space-1.jpg" alt="Рабочие места" width="1100" height="850" loading="lazy" aria-hidden="true" data-caption="Визуализация — Рабочие места"/>
+<img class="project-gallery__image" src="preview-assets/project-galleries/open-space-2.jpg" alt="Зоны для работы и встреч" width="1100" height="850" loading="lazy" aria-hidden="true" data-caption="Визуализация — Зоны для работы и встреч"/>
+<button class="project-gallery__arrow project-gallery__arrow--previous" type="button" aria-label="Предыдущее изображение"><img src="local/templates/main/public/service-pages/icons/chevron.svg" alt=""/></button>
+<button class="project-gallery__arrow project-gallery__arrow--next" type="button" aria-label="Следующее изображение"><img src="local/templates/main/public/service-pages/icons/chevron.svg" alt=""/></button>
+<figcaption class="project-gallery__caption">Открытый офис</figcaption>
+</figure>
+<p class="visually-hidden project-gallery__status" aria-live="polite" aria-atomic="true"></p>
+</div> </article>
+</div>
 </div>
 </div>
 </section>
-<!-- Страница «Дизайн-проект». Конец блока: способы получения бесплатного дизайн-проекта -->
+<!-- Страница «Дизайн-проект». Конец блока: проекты -->
+<!-- Дизайн-проект → Стоимость дизайн-проекта → блок временно скрыт.
 <section aria-labelledby="design-pricing-title" class="design-pricing">
 <div class="container">
 <h2 class="design-pricing__title" id="design-pricing-title">Стоимость дизайн-проекта</h2>
@@ -2036,7 +2299,9 @@
 <p class="design-pricing__note">При заказе мебели <strong>полная стоимость 3D-визуализации засчитывается как скидка на мебель.</strong></p>
 </div>
 </section>
+-->
 <!-- Страница «Дизайн-проект», блок «3D-визуализация»: согласованный статический контент и галерея примеров. -->
+<!-- Дизайн-проект → 3D-визуализация → блок временно скрыт по поручению от 24.11.2026.
 <section aria-labelledby="design-preview-title" class="design-preview">
 <div class="container design-preview__inner">
 <div aria-label="Примеры 3D-визуализации" aria-roledescription="карусель" class="project-gallery" role="region">
@@ -2111,6 +2376,7 @@
 </div>
 </div>
 </section>
+-->
 <!-- Страница «Дизайн-проект», блок «Преимущества»: только выбранные записи, старые чекбоксы SELECT не используются. -->
 <section aria-labelledby="design-benefits-title" class="design-benefits">
 <div class="container">
@@ -2187,136 +2453,6 @@
 </ol>
 </div>
 </section>
-<!-- Страница «Дизайн-проект», блок «Проекты»: категории из БД, все работы категории и видимые пометки примеров. -->
-<section aria-labelledby="projects-title" class="projects" id="projects">
-<div class="container">
-<h2 class="projects__title" id="projects-title">Реализованные дизайн-проекты</h2> <div class="projects__description">Мы помогаем подобрать мебель и продумываем её размещение с учётом особенностей помещения, рабочих процессов и потребностей сотрудников.</div> <div aria-label="Категории проектов" class="projects__tabs" hidden="">
-<button class="projects__tab" data-category="0" id="projects-tab-0" type="button">
-<img alt="" aria-hidden="true" src="local/templates/main/public/service-pages/icons/computer.svg"/>IT-компании                    </button>
-<button class="projects__tab" data-category="1" id="projects-tab-1" type="button">
-<img alt="" aria-hidden="true" src="local/templates/main/public/service-pages/icons/calculator.svg"/>Бухгалтерия                    </button>
-<button class="projects__tab" data-category="2" id="projects-tab-2" type="button">
-<img alt="" aria-hidden="true" src="local/templates/main/public/service-pages/icons/government.svg"/>Госучреждения                    </button>
-<button class="projects__tab" data-category="3" id="projects-tab-3" type="button">
-<img alt="" aria-hidden="true" src="local/templates/main/public/service-pages/icons/medical.svg"/>Медицина                    </button>
-<button class="projects__tab" data-category="4" id="projects-tab-4" type="button">
-<img alt="" aria-hidden="true" src="local/templates/main/public/service-pages/icons/education.svg"/>Образование                    </button>
-<button class="projects__tab" data-category="5" id="projects-tab-5" type="button">
-<img alt="" aria-hidden="true" src="local/templates/main/public/service-pages/icons/factory.svg"/>Производство                    </button>
-<button class="projects__tab" data-category="6" id="projects-tab-6" type="button">
-<img alt="" aria-hidden="true" src="local/templates/main/public/service-pages/icons/shield.svg"/>Страхование                    </button>
-<button class="projects__tab" data-category="7" id="projects-tab-7" type="button">
-<img alt="" aria-hidden="true" src="local/templates/main/public/service-pages/icons/office.svg"/>Open Space                    </button>
-</div>
-<div class="projects__panels">
-<div class="projects__panel" data-project-category="0" id="projects-panel-0">
-<article aria-labelledby="project-case-0-0-title" class="project-case is-active">
-<div class="project-case__content">
-<p class="project-case__example">Пример дизайн-проекта</p> <ul aria-label="Параметры проекта" class="project-case__meta">
-<li><img alt="" aria-hidden="true" src="local/templates/main/public/service-pages/icons/area.svg"/>450 м²</li><li><img alt="" aria-hidden="true" src="local/templates/main/public/service-pages/icons/workplaces.svg"/>35 рабочих мест</li><li><img alt="" aria-hidden="true" src="local/templates/main/public/service-pages/icons/location.svg"/>Краснодар</li> </ul>
-<h3 class="project-case__title" id="project-case-0-0-title">Офис под ключ для IT‑компании</h3>
-<div class="project-case__description">Оснащение офиса «под ключ» — от кабинета руководителя до рабочих мест сотрудников и зон отдыха. Открытое пространство на 35 рабочих мест с гибким зонированием.</div> <ul class="project-case__features"><li>Эргономичные рабочие места с регулируемыми столами</li><li>Переговорная комната на 10 человек</li><li>Зона отдыха и кофе-пойнт</li><li>Кабинет руководителя с акустической отделкой</li></ul> <div class="project-case__footer">
-<button class="button button-primary project-case__button" data-remodal-target="service-request" data-request-title="Консультация по дизайн-проекту" data-service-request="consultation" type="button">Получить консультацию</button>
-<p class="project-case__note">Бесплатно, ответим за 15 минут</p>
-</div>
-</div>
-<div class="project-case__image-wrap"><img alt="Офис под ключ для IT‑компании" class="project-case__image" height="544" loading="lazy" src="upload/iblock/007/8z3udpxfep5gc3d603iu8ku2udusdmnc.jpg" width="710"/></div> </article>
-</div>
-<div class="projects__panel" data-project-category="1" id="projects-panel-1">
-<article aria-labelledby="project-case-1-0-title" class="project-case is-active">
-<div class="project-case__content">
-<p class="project-case__example">Концепция интерьера</p> <ul aria-label="Параметры проекта" class="project-case__meta">
-<li><img alt="" aria-hidden="true" src="local/templates/main/public/service-pages/icons/area.svg"/>180 м²</li><li><img alt="" aria-hidden="true" src="local/templates/main/public/service-pages/icons/workplaces.svg"/>12 рабочих мест</li> </ul>
-<h3 class="project-case__title" id="project-case-1-0-title">Рабочее пространство для бухгалтерии</h3>
-<div class="project-case__description">Типовой офис бухгалтерской службы: удобные рабочие места, хранение документов и отдельная зона для встреч. Планировка помогает сосредоточиться и держать всё необходимое под рукой.</div> <ul class="project-case__features"><li>Рабочие столы с местом для двух мониторов</li><li>Закрытые шкафы для документов и архива</li><li>Небольшая переговорная для встреч с клиентами</li><li>Акустические экраны между рабочими местами</li></ul> <div class="project-case__footer">
-<button class="button button-primary project-case__button" data-remodal-target="service-request" data-request-title="Консультация по дизайн-проекту" data-service-request="consultation" type="button">Получить консультацию</button>
-<p class="project-case__note">Бесплатно, ответим за 15 минут</p>
-</div>
-</div>
-<div class="project-case__image-wrap"><img alt="Рабочее пространство для бухгалтерии" class="project-case__image" height="544" loading="lazy" src="upload/iblock/44e/jqchmhl0g1301d8db2uyxni6py75ugb7.png" width="710"/></div> </article>
-</div>
-<div class="projects__panel" data-project-category="2" id="projects-panel-2">
-<article aria-labelledby="project-case-2-0-title" class="project-case is-active">
-<div class="project-case__content">
-<p class="project-case__example">Концепция интерьера</p> <ul aria-label="Параметры проекта" class="project-case__meta">
-<li><img alt="" aria-hidden="true" src="local/templates/main/public/service-pages/icons/area.svg"/>320 м²</li><li><img alt="" aria-hidden="true" src="local/templates/main/public/service-pages/icons/workplaces.svg"/>20 рабочих мест</li> </ul>
-<h3 class="project-case__title" id="project-case-2-0-title">Пространство для госучреждения</h3>
-<div class="project-case__description">Типовая планировка учреждения с зоной приёма посетителей и кабинетами сотрудников. Рабочие процессы разделены, а маршруты посетителей организованы понятно и удобно.</div> <ul class="project-case__features"><li>Стойка приёма с доступной низкой секцией</li><li>Рабочие места специалистов с перегородками</li><li>Зона ожидания для посетителей</li><li>Системы хранения служебных документов</li></ul> <div class="project-case__footer">
-<button class="button button-primary project-case__button" data-remodal-target="service-request" data-request-title="Консультация по дизайн-проекту" data-service-request="consultation" type="button">Получить консультацию</button>
-<p class="project-case__note">Бесплатно, ответим за 15 минут</p>
-</div>
-</div>
-<div class="project-case__image-wrap"><img alt="Пространство для госучреждения" class="project-case__image" height="544" loading="lazy" src="upload/iblock/ec5/e11kagqo5ko7peojymekot91q8x8zdzt.png" width="710"/></div> </article>
-</div>
-<div class="projects__panel" data-project-category="3" id="projects-panel-3">
-<article aria-labelledby="project-case-3-0-title" class="project-case is-active">
-<div class="project-case__content">
-<p class="project-case__example">Концепция интерьера</p> <ul aria-label="Параметры проекта" class="project-case__meta">
-<li><img alt="" aria-hidden="true" src="local/templates/main/public/service-pages/icons/area.svg"/>240 м²</li><li><img alt="" aria-hidden="true" src="local/templates/main/public/service-pages/icons/workplaces.svg"/>14 рабочих мест</li> </ul>
-<h3 class="project-case__title" id="project-case-3-0-title">Приёмная и офис медицинского центра</h3>
-<div class="project-case__description">Типовая концепция для медицинского центра: ресепшен, комфортная зона ожидания и рабочие места администраторов. Спокойные оттенки и простая навигация создают уютную обстановку.</div> <ul class="project-case__features"><li>Ресепшен с удобными местами администраторов</li><li>Мягкие кресла для пациентов и сопровождающих</li><li>Мебель с поверхностями, удобными для ухода</li><li>Закрытое хранение документов и расходников</li></ul> <div class="project-case__footer">
-<button class="button button-primary project-case__button" data-remodal-target="service-request" data-request-title="Консультация по дизайн-проекту" data-service-request="consultation" type="button">Получить консультацию</button>
-<p class="project-case__note">Бесплатно, ответим за 15 минут</p>
-</div>
-</div>
-<div class="project-case__image-wrap"><img alt="Приёмная и офис медицинского центра" class="project-case__image" height="544" loading="lazy" src="upload/iblock/b13/uib6jc4muiy8xsui1h6jvyas6p2p3eoy.png" width="710"/></div> </article>
-</div>
-<div class="projects__panel" data-project-category="4" id="projects-panel-4">
-<article aria-labelledby="project-case-4-0-title" class="project-case is-active">
-<div class="project-case__content">
-<p class="project-case__example">Концепция интерьера</p> <ul aria-label="Параметры проекта" class="project-case__meta">
-<li><img alt="" aria-hidden="true" src="local/templates/main/public/service-pages/icons/area.svg"/>280 м²</li><li><img alt="" aria-hidden="true" src="local/templates/main/public/service-pages/icons/workplaces.svg"/>24 учебных места</li> </ul>
-<h3 class="project-case__title" id="project-case-4-0-title">Учебное пространство для команд</h3>
-<div class="project-case__description">Типовая концепция учебного центра с гибкой расстановкой мебели. Пространство подходит для занятий, групповой работы и презентаций, а планировку легко менять под формат обучения.</div> <ul class="project-case__features"><li>Модульные столы для занятий и работы в группах</li><li>Удобные стулья для длительного обучения</li><li>Рабочее место преподавателя и экран</li><li>Стеллажи для учебных материалов</li></ul> <div class="project-case__footer">
-<button class="button button-primary project-case__button" data-remodal-target="service-request" data-request-title="Консультация по дизайн-проекту" data-service-request="consultation" type="button">Получить консультацию</button>
-<p class="project-case__note">Бесплатно, ответим за 15 минут</p>
-</div>
-</div>
-<div class="project-case__image-wrap"><img alt="Учебное пространство для команд" class="project-case__image" height="544" loading="lazy" src="upload/iblock/4df/qcegt9ka702skgee8z9raqnclr490oh0.png" width="710"/></div> </article>
-</div>
-<div class="projects__panel" data-project-category="5" id="projects-panel-5">
-<article aria-labelledby="project-case-5-0-title" class="project-case is-active">
-<div class="project-case__content">
-<p class="project-case__example">Концепция интерьера</p> <ul aria-label="Параметры проекта" class="project-case__meta">
-<li><img alt="" aria-hidden="true" src="local/templates/main/public/service-pages/icons/area.svg"/>360 м²</li><li><img alt="" aria-hidden="true" src="local/templates/main/public/service-pages/icons/workplaces.svg"/>26 рабочих мест</li> </ul>
-<h3 class="project-case__title" id="project-case-5-0-title">Офис производственного предприятия</h3>
-<div class="project-case__description">Типовой офис инженерной и административной команды рядом с производством. Практичные материалы и продуманное хранение помогают организовать работу с чертежами и документацией.</div> <ul class="project-case__features"><li>Рабочие места инженеров и специалистов</li><li>Прочные столы для ежедневной нагрузки</li><li>Шкафы и тумбы для чертежей и документов</li><li>Отдельная зона для рабочих совещаний</li></ul> <div class="project-case__footer">
-<button class="button button-primary project-case__button" data-remodal-target="service-request" data-request-title="Консультация по дизайн-проекту" data-service-request="consultation" type="button">Получить консультацию</button>
-<p class="project-case__note">Бесплатно, ответим за 15 минут</p>
-</div>
-</div>
-<div class="project-case__image-wrap"><img alt="Офис производственного предприятия" class="project-case__image" height="544" loading="lazy" src="upload/iblock/bb0/2fpx9lgwbs20ujs4l7is2o5z5fivz35c.png" width="710"/></div> </article>
-</div>
-<div class="projects__panel" data-project-category="6" id="projects-panel-6">
-<article aria-labelledby="project-case-6-0-title" class="project-case is-active">
-<div class="project-case__content">
-<p class="project-case__example">Концепция интерьера</p> <ul aria-label="Параметры проекта" class="project-case__meta">
-<li><img alt="" aria-hidden="true" src="local/templates/main/public/service-pages/icons/area.svg"/>210 м²</li><li><img alt="" aria-hidden="true" src="local/templates/main/public/service-pages/icons/workplaces.svg"/>16 рабочих мест</li> </ul>
-<h3 class="project-case__title" id="project-case-6-0-title">Клиентский офис страховой компании</h3>
-<div class="project-case__description">Типовая концепция офиса для консультаций и оформления документов. Открытая зона встречи клиентов сочетается с отдельными местами для спокойного и конфиденциального общения.</div> <ul class="project-case__features"><li>Столы для персональных консультаций</li><li>Акустические перегородки между зонами приёма</li><li>Удобная зона ожидания посетителей</li><li>Закрытые шкафы для договоров и документов</li></ul> <div class="project-case__footer">
-<button class="button button-primary project-case__button" data-remodal-target="service-request" data-request-title="Консультация по дизайн-проекту" data-service-request="consultation" type="button">Получить консультацию</button>
-<p class="project-case__note">Бесплатно, ответим за 15 минут</p>
-</div>
-</div>
-<div class="project-case__image-wrap"><img alt="Клиентский офис страховой компании" class="project-case__image" height="544" loading="lazy" src="upload/iblock/e0d/epzjp73v1b0svfrn60vn9z7qwwv72iye.png" width="710"/></div> </article>
-</div>
-<div class="projects__panel" data-project-category="7" id="projects-panel-7">
-<article aria-labelledby="project-case-7-0-title" class="project-case is-active">
-<div class="project-case__content">
-<p class="project-case__example">Концепция интерьера</p> <ul aria-label="Параметры проекта" class="project-case__meta">
-<li><img alt="" aria-hidden="true" src="local/templates/main/public/service-pages/icons/area.svg"/>520 м²</li><li><img alt="" aria-hidden="true" src="local/templates/main/public/service-pages/icons/workplaces.svg"/>48 рабочих мест</li> </ul>
-<h3 class="project-case__title" id="project-case-7-0-title">Гибкий Open Space для большой команды</h3>
-<div class="project-case__description">Типовая концепция открытого офиса с рабочими местами, переговорными и зонами отдыха. Зонирование поддерживает командную работу и помогает найти место для сосредоточенных задач.</div> <ul class="project-case__features"><li>Бенч-системы с удобной прокладкой кабелей</li><li>Акустические экраны и мягкое зонирование</li><li>Переговорные для встреч небольших команд</li><li>Зелёные островки и зона неформального общения</li></ul> <div class="project-case__footer">
-<button class="button button-primary project-case__button" data-remodal-target="service-request" data-request-title="Консультация по дизайн-проекту" data-service-request="consultation" type="button">Получить консультацию</button>
-<p class="project-case__note">Бесплатно, ответим за 15 минут</p>
-</div>
-</div>
-<div class="project-case__image-wrap"><img alt="Гибкий Open Space для большой команды" class="project-case__image" height="544" loading="lazy" src="upload/iblock/5e4/pjtjrolx9d3s3zgkhx7iju1bwxl3935y.png" width="710"/></div> </article>
-</div>
-</div>
-</div>
-</section>
-<!-- Страница «Дизайн-проект». Конец блока: проекты -->
 <!-- Страница «Дизайн-проект», блок «Наши клиенты»: переиспользуем компонент и шаблон главной, не создаём новый источник. -->
 <section aria-label="Наши клиенты" class="design-clients">
 <div class="clients-main">
