@@ -454,6 +454,17 @@
     white-space: normal;
 }
 
+/* Мебель для персонала → карточки серий → единый ховер переходов к товарам. */
+.catalog-mvp .admin-series-card .catalog-mvp__series-controls .catalog__item-btn-cart {
+    transition: background-color 0.3s;
+}
+
+@media (hover: hover) {
+    .catalog-mvp .admin-series-card .catalog-mvp__series-controls .catalog__item-btn-cart:hover {
+        background-color: #5a5ba6;
+    }
+}
+
 .catalog-mvp .catalog-mvp__series-controls .selectric {
     min-width: 0;
     height: 44px;
