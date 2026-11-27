@@ -15042,6 +15042,7 @@ $(function(){
 
     //element. select model
     $('body').on('click','.js-select-model', function() {
+        if (this.closest('.catalog-mvp__color-select')) return;
         window.location.href = $(this).attr('data-rel');
     });
 

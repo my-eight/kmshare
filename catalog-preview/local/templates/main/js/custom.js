@@ -277,7 +277,7 @@
     const filter = document.querySelector('.af_theme_admin .list_filt > .catalog-page__left.new_filt');
     if (!filter) return;
 
-    const stockLabel = filter.closest('.catalog-page__right')
+    const stockLabel = filter.closest('.list_filt')
         ?.querySelector('.catalog-page__top label[for="arrFilter_142_22949585031"]');
     if (stockLabel) stockLabel.textContent = 'В наличии';
 
@@ -316,7 +316,7 @@
 })();
 
 (function initAdminSeriesCards() {
-    const list = document.querySelector('.af_theme_admin .list_filt > .catalog-page__list');
+    const list = document.querySelector('.af_theme_admin .list_filt > .catalog-page__right > .catalog-page__list');
     if (!list) return;
 
     const cardSelector = '.catalog__item_list.catalog__item_bg.catalog__series_list';
@@ -328,30 +328,93 @@
         if (!content) return;
 
         card.classList.add('admin-series-card');
+        const title = content.querySelector('.catalog__item-title');
+        if (title) content.prepend(title);
+
         const tools = content.querySelector('.card-product__tools');
-        const more = content.querySelector('.catalog__item-compilation-item.all');
-        if (tools || more) {
-            const actions = document.createElement('div');
-            actions.className = 'admin-series-card__actions';
-            content.prepend(actions);
-            if (tools) actions.append(tools);
-            if (more) actions.append(more);
+        const meta = content.querySelector('.card-product__infotools > div:first-child');
+        if (tools && meta) meta.append(tools);
+
+        const media = card.firstElementChild;
+        const videos = media.querySelectorAll('.card-product__info-link-video');
+        const colors = content.querySelector('.catalog__wrapper-colors');
+        const actions = content.querySelector('.catalog__item-butn');
+        if (actions) actions.classList.add('catalog-mvp__series-controls');
+
+        const mediaControls = document.createElement('div');
+        mediaControls.className = 'catalog-mvp__series-media-controls';
+        if (videos.length || colors) {
+            media.classList.add('catalog-mvp__series-media');
+            mediaControls.append(...videos);
+            media.append(mediaControls);
         }
 
-        const colors = content.querySelector('.catalog__wrapper-colors');
-        const swatches = colors?.querySelector('.catalog__list-colors');
-        if (!swatches) return;
+        const products = content.querySelector('.catalog__item-compilation');
+        const more = products?.querySelector('.catalog__item-compilation-item.all');
+        const thumbnails = products?.querySelectorAll('.catalog__item-compilation-img');
+        const lastThumbnail = thumbnails?.[thumbnails.length - 1];
+        const count = more?.textContent.trim().match(/^\+\d+/)?.[0];
+        if (more && lastThumbnail && count) {
+            more.setAttribute('aria-label', 'Посмотреть все товары серии, ещё ' + count.slice(1));
+            more.className = 'catalog-mvp__series-count';
+            more.textContent = count;
+            lastThumbnail.append(more);
+        }
 
-        const disclosure = document.createElement('details');
-        disclosure.className = 'admin-series-card__colors';
-        const trigger = document.createElement('summary');
-        trigger.textContent = 'Доступные цвета';
-        const palette = document.createElement('img');
-        palette.src = '/upload/uf/504/4kfg6t0sbc2viqshvrpjum8lobjta8qv.jpg';
-        palette.alt = '';
-        trigger.append(palette);
-        disclosure.append(trigger, swatches);
-        colors.replaceWith(disclosure);
+        const swatches = [...(colors?.querySelectorAll('.catalog__li-colors') ?? [])]
+            .map((item) => ({
+                name: item.querySelector('.catalog__sign-colors')?.textContent.trim(),
+                image: item.querySelector('.catalog__image-colors'),
+            }))
+            .filter(({ name }) => name);
+        if (!swatches.length) return;
+
+        const field = document.createElement('div');
+        field.className = 'select catalog-mvp__color-select';
+        const select = document.createElement('select');
+        select.setAttribute('aria-label', 'Доступные цвета');
+        const placeholder = new Option('Доступные цвета', '', true, true);
+        placeholder.disabled = true;
+        placeholder.className = 'catalog-mvp__color-placeholder';
+        select.add(placeholder);
+        swatches.forEach(({ name }, index) => select.add(new Option(name, String(index))));
+        field.append(select);
+        mediaControls.append(field);
+        colors.remove();
+
+        function renderSwatch(item) {
+            const row = document.createElement('span');
+            row.className = 'catalog-mvp__color-option';
+            const swatch = item.value === '' ? null : swatches[Number(item.value)];
+            if (swatch?.image) {
+                const image = document.createElement('img');
+                image.src = swatch.image.src;
+                image.alt = '';
+                row.append(image);
+            }
+            row.append(item.text);
+            return row.outerHTML;
+        }
+
+        if (window.jQuery?.fn.selectric) {
+            window.jQuery(select).selectric({
+                responsive: true,
+                arrowButtonMarkup: '<span class="button" aria-hidden="true"></span>',
+                optionsItemBuilder: renderSwatch,
+                labelBuilder(item) {
+                    const label = document.createElement('span');
+                    label.className = 'catalog-mvp__color-option catalog-mvp__color-label';
+                    const text = document.createElement('span');
+                    text.textContent = item.text;
+                    const palette = document.createElement('img');
+                    palette.src = 'catalog-preview/upload/uf/504/4kfg6t0sbc2viqshvrpjum8lobjta8qv.jpg';
+                    palette.alt = '';
+                    label.append(text, palette);
+                    return label.outerHTML;
+                },
+            });
+            field.querySelector('.selectric-input')?.setAttribute('aria-label', 'Доступные цвета');
+        }
     }
 
     list.querySelectorAll(cardSelector).forEach(updateCard);

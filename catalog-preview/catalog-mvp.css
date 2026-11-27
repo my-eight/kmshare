@@ -1,0 +1,370 @@
+/* Мебель для персонала → фильтр и карточки → раскладка из режима администратора для локального демо. */
+@media (min-width: 993px) and (pointer: fine) {
+    .catalog-mvp .catalog-page__inner.list_filt {
+        gap: 24px;
+        align-items: flex-start;
+    }
+
+    .catalog-mvp .list_filt > .catalog-page__left.new_filt {
+        order: 1;
+        flex: 0 0 320px;
+        width: 320px;
+        right: auto;
+        z-index: 2;
+        padding: 16px 20px;
+        border: 1px solid #d9dce4;
+        border-radius: 4px;
+        box-shadow: -2px 0 8px rgba(0, 0, 0, 0.054);
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: none;
+    }
+
+    .catalog-mvp .list_filt > .catalog-page__left .filter__top {
+        padding-bottom: var(--catalog-filter-heading-gap, 20px);
+    }
+
+    .catalog-mvp .list_filt > .catalog-page__right {
+        flex: 1 1 0;
+        min-width: 0;
+    }
+
+    .catalog-mvp .list_filt > .catalog-page__left .js-close-filter,
+    .catalog-mvp .list_filt > .catalog-page__right .filter-mob,
+    .catalog-mvp .list_filt > .catalog-page__right .tg__btn-filter {
+        display: none;
+    }
+}
+
+/* Мебель для персонала → карточки серий → название и кнопки рядом с наличием. */
+.catalog-mvp .admin-series-card {
+    margin-bottom: 14px;
+}
+
+.catalog-mvp .admin-series-card .catalog__item-in > .catalog__item-title {
+    height: auto;
+    margin-top: 0;
+}
+
+.catalog-mvp .admin-series-card .card-product__infotools > div:first-child {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 14px;
+    margin-top: 5px;
+}
+
+.catalog-mvp .admin-series-card .card-product__infotools :is(.card-product__info-art, .card-product__info-status) {
+    margin: 0;
+}
+
+.catalog-mvp .admin-series-card .card-product__infotools .card-product__tools {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+}
+
+/* Мебель для персонала → карточки серий → заливка контуров избранного и сравнения. */
+.catalog-mvp .admin-series-card .card-product__tools > :is(.card-product__tools-favor, .card-product__tools-compar) {
+    display: inline-grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+}
+
+.catalog-mvp .admin-series-card .card-product__tools > :is(.card-product__tools-favor, .card-product__tools-compar) img,
+.catalog-mvp .admin-series-card .card-product__tools > :is(.card-product__tools-favor, .card-product__tools-compar)::after {
+    grid-area: 1 / 1;
+    transition: opacity 0.3s;
+}
+
+.catalog-mvp .admin-series-card .card-product__tools > :is(.card-product__tools-favor, .card-product__tools-compar) img {
+    margin: 0;
+}
+
+/* Встраиваем маски, чтобы они работали и при открытии демо с диска. */
+.catalog-mvp .admin-series-card .card-product__tools-favor {
+    --catalog-hover-icon: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAAACXBIWXMAAAsTAAALEwEAmpwYAAABSElEQVR4nO1UsUoDQRTcDzCQe282OQtLBRtFBButrKys9BPEz3gvJ9oEQbCw1Eb8F39BCQiigmAjolGJsgnRk9s775LtdGBg4d7OcLOza8w/qmJiUkDQNrFcEssLQ66Z9RhIpoczgMww5MR9czP9WWi7VtvjQnEgWSCWO4Z+ZCmvgG4x67Zb+2bc3rpN5r3icbxr88V1aNIbMH/GabgUMgbMclAsruXJup81gF6FM5COz+AtlAGxPvsi6gQ0uMgYEPQoWETQw6wBydJvDeFSlB6QLHqrSqxnY8cDPTV5aDal0b+5o2d/a63EpgiRlZXBE1G9OZFtLReKpxq1Xq228k5WNkqJf52HbW0ytFvCoFtZPPUnq8T6WBDLU2RlbSTxH/VlvffE8uDOayzxb5NkNv1WEctNvSFzJiSiaGeKIOeObh1U3PxpfAJraK0J/esPFwAAAABJRU5ErkJggg==");
+}
+
+.catalog-mvp .admin-series-card .card-product__tools-compar {
+    --catalog-hover-icon: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIiB2aWV3Qm94PSIwIDAgMzAwIDMwMCI+CgogIDxyZWN0IHg9IjMwIiB5PSIzNSIgd2lkdGg9IjYwIiBoZWlnaHQ9IjIzMCIgZmlsbD0iIzExMTI3MCIgc3Ryb2tlPSIjMTExMjcwIiBzdHJva2Utd2lkdGg9IjI1Ii8+CgogIDxyZWN0IHg9IjEzMCIgeT0iMTU1IiB3aWR0aD0iNjAiIGhlaWdodD0iMTEwIiBmaWxsPSIjMTExMjcwIiBzdHJva2U9IiMxMTEyNzAiIHN0cm9rZS13aWR0aD0iMjUiLz4KCiAgPHJlY3QgeD0iMjMwIiB5PSI5NSIgd2lkdGg9IjYwIiBoZWlnaHQ9IjE3MCIgZmlsbD0iIzExMTI3MCIgc3Ryb2tlPSIjMTExMjcwIiBzdHJva2Utd2lkdGg9IjI1Ii8+Cjwvc3ZnPg==");
+}
+
+.catalog-mvp .admin-series-card .card-product__tools > :is(.card-product__tools-favor, .card-product__tools-compar)::after {
+    content: "";
+    width: 28px;
+    height: 28px;
+    background-color: #5a5ba6;
+    mask: var(--catalog-hover-icon) center / contain no-repeat;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.catalog-mvp .admin-series-card .card-product__tools > :is(.card-product__tools-favor, .card-product__tools-compar):is(:hover, :focus-visible) img {
+    opacity: 0;
+}
+
+.catalog-mvp .admin-series-card .card-product__tools > :is(.card-product__tools-favor, .card-product__tools-compar):is(:hover, :focus-visible)::after {
+    opacity: 1;
+}
+
+@media (min-width: 992px) {
+    .catalog-mvp .catalog__item_list.catalog__item_bg.admin-series-card {
+        padding-block: 14px;
+    }
+
+    /* Мебель для персонала → карточки серий → одна строка товаров с переходом ко всей серии. */
+    .catalog-mvp .admin-series-card .catalog__item-compilation {
+        display: grid !important;
+        grid-auto-flow: column;
+        grid-auto-columns: minmax(90px, 120px);
+        grid-template-rows: repeat(4, auto);
+        column-gap: 10px;
+        margin: 8px 0 0;
+        padding-bottom: 2px;
+        overflow-x: auto;
+    }
+
+    .catalog-mvp .admin-series-card .catalog__item-compilation > .catalog__item-compilation-item {
+        display: grid;
+        grid-row: 1 / -1;
+        grid-template-rows: subgrid;
+        row-gap: 0;
+        min-width: 0;
+        padding: 0;
+    }
+
+    .catalog-mvp .admin-series-card .catalog__item-compilation-in {
+        display: grid;
+        grid-row: 2 / -1;
+        grid-template-rows: subgrid;
+    }
+
+    .catalog-mvp .admin-series-card .catalog__item-compilation-title {
+        grid-row: 1;
+        margin-top: 4px;
+        overflow-wrap: anywhere;
+    }
+
+    .catalog-mvp .admin-series-card .catalog__item-compilation-size {
+        grid-row: 2;
+    }
+
+    .catalog-mvp .admin-series-card .catalog__item-compilation-price {
+        grid-row: 3;
+        margin-top: 6px;
+    }
+
+    .catalog-mvp .admin-series-card .catalog__item-compilation-img {
+        grid-row: 1;
+        position: relative;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1;
+    }
+
+    .catalog-mvp .admin-series-card .catalog__item-compilation-img > img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+
+    .catalog-mvp .admin-series-card .catalog__item-compilation-img > .catalog-mvp__series-count {
+        position: absolute;
+        z-index: 5;
+        inset: 50% 2px auto auto;
+        display: grid;
+        place-items: center;
+        width: 42px;
+        height: 42px;
+        border: 2px solid white;
+        border-radius: 50%;
+        transform: translateY(-50%);
+        color: white;
+        background: #131480;
+        box-shadow: 0 2px 6px rgba(19, 20, 128, 0.2);
+        font-size: 12px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: background-color 0.3s;
+    }
+
+    .catalog-mvp .admin-series-card .catalog-mvp__series-count:hover,
+    .catalog-mvp .admin-series-card .catalog-mvp__series-count:focus-visible {
+        background-color: #5a5ba6;
+    }
+
+    .catalog-mvp .admin-series-card .catalog-mvp__series-count:focus-visible {
+        outline: 2px solid #131480;
+        outline-offset: 1px;
+    }
+}
+
+/* Мебель для персонала → карточки серий → селектор оттенков на основе селектора сортировки. */
+.catalog-mvp .catalog-mvp__color-select {
+    width: min(100%, 240px);
+    margin: 16px 0;
+}
+
+.catalog-mvp .catalog-mvp__color-select .selectric-items .selectric-scroll {
+    max-height: 240px;
+    overflow-y: auto;
+}
+
+.catalog-mvp .catalog-mvp__color-select .selectric-items .catalog-mvp__color-placeholder {
+    display: none;
+}
+
+.catalog-mvp .catalog-mvp__color-select .selectric-items .catalog-mvp__color-option {
+    font-size: 14px;
+    line-height: 1.35;
+}
+
+.catalog-mvp .catalog-mvp__color-option {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    max-width: 100%;
+}
+
+.catalog-mvp .catalog-mvp__color-label > span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.catalog-mvp .catalog-mvp__color-option img {
+    width: 20px;
+    height: 20px;
+    flex: 0 0 20px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* Мебель для персонала → карточки серий → элементы управления по нижней линии. */
+.catalog-mvp .admin-series-card > .catalog-mvp__series-media,
+.catalog-mvp .admin-series-card > .catalog__item-in {
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+    min-width: 0;
+}
+
+.catalog-mvp .catalog-mvp__series-media-controls,
+.catalog-mvp .admin-series-card .catalog-mvp__series-controls {
+    margin-top: auto;
+    padding-top: 8px;
+}
+
+.catalog-mvp .catalog-mvp__series-media-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.catalog-mvp .catalog-mvp__series-media-controls > .catalog-mvp__color-select {
+    flex: 0 1 176px;
+    width: auto;
+    min-width: 0;
+    margin: 0;
+}
+
+.catalog-mvp .catalog-mvp__series-media-controls > .card-product__info-link-video:not(.nodisplay) {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    width: auto;
+    height: 44px;
+    margin: 0;
+    padding: 0 10px;
+    border: 1px solid #e5e6e9;
+    border-radius: 2px;
+    background: #fff;
+    font-size: 14px;
+    transition: background-color 0.3s;
+}
+
+.catalog-mvp .catalog-mvp__series-media-controls > .card-product__info-link-video:is(:hover, :focus-visible) {
+    background: #f4f4fb;
+    opacity: 1;
+}
+
+.catalog-mvp .catalog-mvp__series-media-controls .card-product__info-link-video-icon {
+    width: 20px;
+    height: 20px;
+}
+
+.catalog-mvp .catalog-mvp__series-media-controls .card-product__info-link-video-text {
+    color: #131480;
+}
+
+.catalog-mvp .admin-series-card .catalog-mvp__series-controls > .catalog__item-btn {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    width: 100%;
+    height: auto;
+    min-width: 0;
+    margin: 0;
+}
+
+.catalog-mvp .admin-series-card .catalog-mvp__series-controls > .catalog__item-btn > .button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    width: 100%;
+    height: auto;
+    min-height: 44px;
+    margin: 0;
+    padding: 5px 4px;
+    font-size: clamp(11px, 1.25vw, 14px);
+    line-height: 1.15;
+    text-align: center;
+    white-space: normal;
+}
+
+.catalog-mvp .catalog-mvp__series-media-controls .selectric {
+    min-width: 0;
+    height: 44px;
+}
+
+.catalog-mvp .catalog-mvp__series-media-controls .selectric .label {
+    display: flex;
+    align-items: center;
+    height: 42px;
+    margin-inline: 7px 26px;
+    padding: 0;
+    font-size: clamp(11px, 1.25vw, 14px) !important;
+    line-height: 1.15;
+}
+
+.catalog-mvp .catalog-mvp__series-media-controls .selectric .button {
+    width: 26px;
+    height: 100%;
+    padding: 0;
+}
+
+.catalog-mvp .catalog-mvp__series-media-controls .catalog-mvp__color-label {
+    gap: 4px;
+}
+
+.catalog-mvp .catalog-mvp__series-media-controls .catalog-mvp__color-label > span {
+    display: -webkit-box;
+    overflow-wrap: anywhere;
+    white-space: normal;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+}
+
+.catalog-mvp .catalog-mvp__series-media-controls .catalog-mvp__color-label img {
+    flex-basis: 16px;
+    width: 16px;
+    height: 16px;
+}
