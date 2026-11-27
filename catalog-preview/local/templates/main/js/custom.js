@@ -294,23 +294,20 @@
         const top = Math.max(0, header?.getBoundingClientRect().bottom ?? 0,
             toolbar?.getBoundingClientRect().bottom ?? 0);
         filter.style.setProperty('--catalog-filter-top', top + 'px');
-        filter.classList.toggle('is-pinned', Math.abs(filter.getBoundingClientRect().top - top) <= 1);
+        const panelTop = filter.getBoundingClientRect().top;
+        filter.style.setProperty('--catalog-filter-viewport-top', Math.max(top, panelTop) + 'px');
+        filter.classList.toggle('is-pinned', Math.abs(panelTop - top) <= 1);
     }
 
     window.addEventListener('scroll', updatePinnedFilter, { passive: true });
     window.addEventListener('resize', updatePinnedFilter);
+    window.addEventListener('load', () => requestAnimationFrame(updatePinnedFilter), { once: true });
     desktop.addEventListener('change', updatePinnedFilter);
 
     const observer = new ResizeObserver(updatePinnedFilter);
     if (header) observer.observe(header);
     if (toolbar) observer.observe(toolbar);
-
-    filter.addEventListener('wheel', function (event) {
-        if (!event.ctrlKey && event.deltaY && filter.classList.contains('is-pinned')
-            && filter.scrollHeight <= filter.clientHeight) {
-            event.preventDefault();
-        }
-    }, { passive: false });
+    observer.observe(document.body);
 
     updatePinnedFilter();
 })();
@@ -343,7 +340,7 @@
 
         const mediaControls = document.createElement('div');
         mediaControls.className = 'catalog-mvp__series-media-controls';
-        if (videos.length || colors) {
+        if (videos.length) {
             media.classList.add('catalog-mvp__series-media');
             mediaControls.append(...videos);
             media.append(mediaControls);
@@ -355,7 +352,8 @@
         const lastThumbnail = thumbnails?.[thumbnails.length - 1];
         const count = more?.textContent.trim().match(/^\+\d+/)?.[0];
         if (more && lastThumbnail && count) {
-            more.setAttribute('aria-label', 'Посмотреть все товары серии, ещё ' + count.slice(1));
+            more.title = 'Посмотреть все элементы серии';
+            more.setAttribute('aria-label', more.title + ', ещё ' + count.slice(1));
             more.className = 'catalog-mvp__series-count';
             more.textContent = count;
             lastThumbnail.append(more);
@@ -379,8 +377,13 @@
         select.add(placeholder);
         swatches.forEach(({ name }, index) => select.add(new Option(name, String(index))));
         field.append(select);
-        mediaControls.append(field);
-        colors.remove();
+        if (actions) {
+            actions.classList.add('catalog-mvp__series-controls--colors');
+            actions.prepend(field);
+            colors.remove();
+        } else {
+            colors.replaceWith(field);
+        }
 
         function renderSwatch(item) {
             const row = document.createElement('span');

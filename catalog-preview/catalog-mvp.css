@@ -9,6 +9,7 @@
         order: 1;
         flex: 0 0 320px;
         width: 320px;
+        max-height: calc(100dvh - var(--catalog-filter-viewport-top, var(--catalog-filter-top, 0px)) - 16px);
         right: auto;
         z-index: 2;
         padding: 16px 20px;
@@ -19,6 +20,10 @@
         visibility: visible;
         pointer-events: auto;
         transform: none;
+    }
+
+    .catalog-mvp .list_filt > .catalog-page__left.new_filt.is-pinned {
+        overflow: hidden;
     }
 
     .catalog-mvp .list_filt > .catalog-page__left .filter__top {
@@ -35,6 +40,102 @@
     .catalog-mvp .list_filt > .catalog-page__right .tg__btn-filter {
         display: none;
     }
+}
+
+/* Мебель для персонала → фильтр → прокручиваются параметры, кнопки остаются внизу. */
+.catalog-mvp .catalog-page__left.new_filt,
+.catalog-mvp .catalog-page__left.new_filt > .bx-filter,
+.catalog-mvp .catalog-page__left.new_filt .smartfilter {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+
+.catalog-mvp .catalog-page__left.new_filt {
+    overflow: hidden;
+}
+
+.catalog-mvp .catalog-page__left.new_filt > .bx-filter,
+.catalog-mvp .catalog-page__left.new_filt .smartfilter {
+    flex: 1 1 auto;
+}
+
+.catalog-mvp .catalog-page__left.new_filt .filter__top {
+    flex: 0 0 auto;
+}
+
+.catalog-mvp .catalog-mvp__filter-scroll {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    scrollbar-width: none;
+}
+
+.catalog-mvp .catalog-mvp__filter-scroll::-webkit-scrollbar {
+    display: none;
+}
+
+.catalog-mvp .catalog-page__left.new_filt .filter__bottom {
+    position: static;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    flex: 0 0 auto;
+    gap: 4px;
+    width: 100%;
+    height: auto;
+    margin: 0;
+    padding: 8px 0 0;
+    border-top: 1px solid #e1e1e1;
+    background: #fff;
+}
+
+.catalog-mvp .catalog-page__left.new_filt .filter__bottom > input {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    min-height: 36px;
+    height: auto;
+    margin: 0;
+    padding: 5px 8px;
+    border: 1px solid #131480;
+    border-radius: 4px;
+    font-size: 13px;
+    line-height: 1.2;
+    transition: background-color 0.3s, border-color 0.3s;
+}
+
+.catalog-mvp .catalog-page__left.new_filt #set_filter {
+    color: #fff;
+    background: #131480;
+}
+
+@media (hover: hover) {
+    .catalog-mvp .catalog-page__left.new_filt #set_filter:hover {
+        border-color: #5a5ba6;
+        background: #5a5ba6;
+    }
+}
+
+.catalog-mvp .catalog-page__left.new_filt #set_filter:focus-visible {
+    outline: 2px solid #131480;
+    outline-offset: 2px;
+}
+
+.catalog-mvp .catalog-page__left.new_filt #del_filter {
+    display: block;
+    justify-self: center;
+    width: auto;
+    min-height: 28px;
+    padding: 4px 10px;
+    border: 0;
+    color: #131480;
+    background: transparent;
+    font-size: 12px;
+}
+
+.catalog-mvp .catalog-page__left.new_filt #del_filter:is(:hover, :focus-visible) {
+    text-decoration: underline;
 }
 
 /* Мебель для персонала → карточки серий → название и кнопки рядом с наличием. */
@@ -121,12 +222,23 @@
     .catalog-mvp .admin-series-card .catalog__item-compilation {
         display: grid !important;
         grid-auto-flow: column;
+        grid-template-columns: none;
         grid-auto-columns: minmax(90px, 120px);
         grid-template-rows: repeat(4, auto);
         column-gap: 10px;
         margin: 8px 0 0;
         padding-bottom: 2px;
         overflow-x: auto;
+        scrollbar-width: none;
+    }
+
+    .catalog-mvp .admin-series-card .catalog__item-compilation::-webkit-scrollbar {
+        display: none;
+    }
+
+    .catalog-mvp .admin-series-card .catalog__item-compilation:has(.catalog-mvp__series-count) {
+        justify-content: space-between;
+        padding-inline-end: 22px;
     }
 
     .catalog-mvp .admin-series-card .catalog__item-compilation > .catalog__item-compilation-item {
@@ -176,7 +288,7 @@
     .catalog-mvp .admin-series-card .catalog__item-compilation-img > .catalog-mvp__series-count {
         position: absolute;
         z-index: 5;
-        inset: 50% 2px auto auto;
+        inset: 50% -22px auto auto;
         display: grid;
         place-items: center;
         width: 42px;
@@ -191,6 +303,18 @@
         font-weight: 600;
         text-decoration: none;
         transition: background-color 0.3s;
+    }
+
+    .catalog-mvp .admin-series-card .catalog__item-compilation-item:has(.catalog-mvp__series-count:hover) .catalog__item-compilation-img {
+        box-shadow: none;
+    }
+
+    .catalog-mvp .admin-series-card .catalog__item-compilation-item:has(.catalog-mvp__series-count:hover) .catalog__item-compilation-title {
+        color: #272630;
+    }
+
+    .catalog-mvp .admin-series-card .catalog__item-compilation-item:has(.catalog-mvp__series-count:hover) :is(.catalog__item-compilation-size, .catalog__item-compilation-price) {
+        color: #000;
     }
 
     .catalog-mvp .admin-series-card .catalog-mvp__series-count:hover,
@@ -260,32 +384,32 @@
     padding-top: 8px;
 }
 
-.catalog-mvp .catalog-mvp__series-media-controls {
-    display: flex;
-    align-items: center;
+.catalog-mvp .admin-series-card .catalog-mvp__series-controls--colors {
+    display: grid;
+    grid-template-columns: minmax(0, min(44%, 176px)) minmax(0, 1fr);
     gap: 8px;
 }
 
-.catalog-mvp .catalog-mvp__series-media-controls > .catalog-mvp__color-select {
-    flex: 0 1 176px;
-    width: auto;
+.catalog-mvp .catalog-mvp__series-controls > .catalog-mvp__color-select {
+    width: 100%;
     min-width: 0;
     margin: 0;
 }
 
 .catalog-mvp .catalog-mvp__series-media-controls > .card-product__info-link-video:not(.nodisplay) {
+    box-sizing: border-box;
     display: inline-flex;
     flex: 0 0 auto;
     align-items: center;
     justify-content: center;
     gap: 7px;
-    width: auto;
+    width: 100%;
     height: 44px;
     margin: 0;
     padding: 0 10px;
     border: 1px solid #e5e6e9;
-    border-radius: 2px;
-    background: #fff;
+    border-radius: 4px;
+    background: #f8f8fc;
     font-size: 14px;
     transition: background-color 0.3s;
 }
@@ -330,12 +454,12 @@
     white-space: normal;
 }
 
-.catalog-mvp .catalog-mvp__series-media-controls .selectric {
+.catalog-mvp .catalog-mvp__series-controls .selectric {
     min-width: 0;
     height: 44px;
 }
 
-.catalog-mvp .catalog-mvp__series-media-controls .selectric .label {
+.catalog-mvp .catalog-mvp__series-controls .selectric .label {
     display: flex;
     align-items: center;
     height: 42px;
@@ -345,17 +469,17 @@
     line-height: 1.15;
 }
 
-.catalog-mvp .catalog-mvp__series-media-controls .selectric .button {
+.catalog-mvp .catalog-mvp__series-controls .selectric .button {
     width: 26px;
     height: 100%;
     padding: 0;
 }
 
-.catalog-mvp .catalog-mvp__series-media-controls .catalog-mvp__color-label {
+.catalog-mvp .catalog-mvp__series-controls .catalog-mvp__color-label {
     gap: 4px;
 }
 
-.catalog-mvp .catalog-mvp__series-media-controls .catalog-mvp__color-label > span {
+.catalog-mvp .catalog-mvp__series-controls .catalog-mvp__color-label > span {
     display: -webkit-box;
     overflow-wrap: anywhere;
     white-space: normal;
@@ -363,7 +487,7 @@
     -webkit-line-clamp: 2;
 }
 
-.catalog-mvp .catalog-mvp__series-media-controls .catalog-mvp__color-label img {
+.catalog-mvp .catalog-mvp__series-controls .catalog-mvp__color-label img {
     flex-basis: 16px;
     width: 16px;
     height: 16px;
