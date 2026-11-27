@@ -2,6 +2,11 @@
 (() => {
     'use strict';
 
+    // Мебель для персонала → ссылки → оставляем демонстрацию на текущей странице.
+    document.addEventListener('click', (event) => {
+        if (event.target.closest?.('a[href="#"], area[href="#"]')) event.preventDefault();
+    }, true);
+
     const prototype = window.JCSmartFilter?.prototype;
     if (!prototype) return;
 

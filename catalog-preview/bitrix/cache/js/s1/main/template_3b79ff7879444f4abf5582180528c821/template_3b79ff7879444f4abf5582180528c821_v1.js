@@ -15043,7 +15043,8 @@ $(function(){
     //element. select model
     $('body').on('click','.js-select-model', function() {
         if (this.closest('.catalog-mvp__color-select')) return;
-        window.location.href = $(this).attr('data-rel');
+        const destination = $(this).attr('data-rel');
+        if (destination && destination !== '#') window.location.href = destination;
     });
 
     //поиск по товарам
@@ -15999,7 +16000,7 @@ $(document).ready(function () {
             let data = this.getAttribute('data-menu-id');
 
             setCookie('menuId', data);
-            window.location.href = this.href;
+            if (this.getAttribute('href') !== '#') window.location.href = this.href;
         });
     })
 });
